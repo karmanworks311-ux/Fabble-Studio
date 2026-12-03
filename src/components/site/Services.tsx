@@ -82,7 +82,7 @@ export function Services() {
   );
 
   return (
-    <section id="services" ref={root} aria-labelledby="services-title" className="relative pb-8 pt-28 md:pb-10 md:pt-40">
+    <section id="services" ref={root} aria-labelledby="services-title" className="relative pb-8 pt-28 md:pb-10 md:pt-40 motion-safe:sticky motion-safe:top-0 motion-safe:bg-ink motion-safe:[--r:0px] motion-safe:[clip-path:circle(var(--r)_at_50%_var(--cy,50vh))] motion-safe:[mask-image:radial-gradient(circle_at_50%_var(--cy,50vh),#000_calc(var(--r)*0.5),transparent_var(--r))]">
       <div className="px-[var(--gutter)]">
         <div className="grid items-end gap-8 md:grid-cols-12">
           <h2 id="services-title" className="svc-head display text-[clamp(2.4rem,5.2vw,5.75rem)] md:col-span-8">

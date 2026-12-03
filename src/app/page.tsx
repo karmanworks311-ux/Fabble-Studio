@@ -23,8 +23,12 @@ export default function Home() {
       <Cursor />
       <Nav />
       <main id="main">
-        <Hero />
-        <Services />
+        {/* the hero lies over Services; the orb opens into a portal onto it; Services stays held (sticky) behind it for the hold distance */}
+        <div className="relative">
+          <Hero />
+          <Services />
+          <div data-gate-hold aria-hidden className="hidden h-[120svh] motion-safe:block" />
+        </div>
         <Work />
         <Testimonials />
         <Process />

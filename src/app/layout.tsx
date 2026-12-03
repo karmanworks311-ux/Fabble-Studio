@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Sora, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "@/components/site/scroll";
 
 const display = Sora({
   subsets: ["latin"],
@@ -36,7 +37,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
       </head>
-      <body className="grain">{children}</body>
+      <body className="grain">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

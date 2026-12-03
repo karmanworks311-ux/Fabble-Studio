@@ -9,7 +9,7 @@ import { navChapters as chapters, whatsappHref } from "@/lib/site";
 import { Wordmark } from "./Logo";
 import { FlowButton } from "./FlowButton";
 import { SoundToggle } from "./SoundToggle";
-import { lockScroll, scrollToId, unlockScroll } from "./scroll";
+import { gateHold, lockScroll, scrollToId, unlockScroll } from "./scroll";
 import { cn } from "@/lib/utils";
 
 export function Nav() {
@@ -23,10 +23,13 @@ export function Nav() {
   useGSAP(
     () => {
       chapters.forEach(({ id }, i) => {
+        const el = document.getElementById(id);
+        // Services is sticky under the hero gate, so measure it where it comes to rest, not where it's held
+        const held = () => (id === "services" && el && gateHold() ? gateHold() - innerHeight * 0.55 : null);
         ScrollTrigger.create({
           trigger: `#${id}`,
-          start: "top 55%",
-          end: "bottom 55%",
+          start: () => held() ?? "top 55%",
+          end: () => { const h = held(); return h === null ? "bottom 55%" : h + el!.offsetHeight; },
           onToggle: (self) => self.isActive && setActive(i),
           onLeaveBack: () => i === 0 && setActive(-1),
         });
@@ -36,6 +39,7 @@ export function Nav() {
       // once the hero's "Start a project" has scrolled up behind the navbar, the navbar's button takes over as the solid one
       ScrollTrigger.create({
         start: () => {
+          if (gateHold()) return gateHold() * 0.12; // the hero copy has faded out by then
           const btn = document.querySelector(".hero-start");
           // its top edge reaching the navbar's bottom edge (~84px from the top); the hero copy also drifts up
           // while scrolling, so by then the button is visually tucked behind the navbar

@@ -9,7 +9,7 @@ import { useStored } from "@/lib/useStored";
 import { cn } from "@/lib/utils";
 import { PhoneDevice } from "./Phone";
 import { LaptopDevice } from "./Laptop";
-import { lockScroll, unlockScroll } from "./scroll";
+import { lockScroll, scrollToY, unlockScroll } from "./scroll";
 
 // three.js only loads in the browser, and only once the desk is near the viewport
 const loadScene = () => import("./DeskScene");
@@ -144,7 +144,7 @@ export function Desk() {
     if (mode === "desk") return;
     // line the stage's bottom up with the viewport's, so the site nav never covers its top bar
     const r = stage.current?.getBoundingClientRect();
-    if (r) scrollBy({ top: r.bottom - innerHeight + 12, behavior: reduce.current ? "auto" : "smooth" });
+    if (r) scrollToY(scrollY + r.bottom - innerHeight + 12);
     // freeze the page only after that scroll lands: hiding overflow mid-scroll cancels it
     let locked = false;
     const t = setTimeout(

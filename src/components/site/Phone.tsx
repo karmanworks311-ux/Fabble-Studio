@@ -235,6 +235,7 @@ export function PhoneDevice({ awake, demo, onDemoDone }: { awake: boolean; demo:
             {/* feed */}
             <div
               ref={feed}
+              data-lenis-prevent
               tabIndex={0}
               aria-label="Reels feed: swipe, scroll or use the arrow keys for the next or previous reel"
               onPointerDown={onPointerDown}
@@ -685,7 +686,7 @@ function CommentSheet({ reel, onClose }: { reel: Reel; onClose: () => void }) {
         </div>
         <span aria-hidden className="h-px bg-white/10" />
 
-        <ul ref={list} className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-3 [scrollbar-width:none]">
+        data-lenis-prevent <ul ref={list} className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-3 [scrollbar-width:none]">
           {comments.length === 0 ? (
             <li className="pt-10 text-center">
               <p className="text-lg font-bold">No comments yet</p>

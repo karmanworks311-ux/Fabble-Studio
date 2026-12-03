@@ -202,7 +202,7 @@ export function LaptopDevice({
                     onScroll={(e) => (scrolls.current[site.name] = e.currentTarget.scrollTop)}
                     tabIndex={0}
                     aria-label={`${site.name} homepage, scroll to move through it`}
-                    className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain bg-white [container-type:size] [scrollbar-color:rgba(0,0,0,0.3)_transparent] [scrollbar-width:thin] focus-visible:outline-none"
+                    data-lenis-prevent className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain bg-white [container-type:size] [scrollbar-color:rgba(0,0,0,0.3)_transparent] [scrollbar-width:thin] focus-visible:outline-none"
                   >
                     {site.video ? <ScrollVideo key={site.name} name={site.name} v={site.video} page={page} /> : <SiteMock accent={site.accent} />}
                   </div>

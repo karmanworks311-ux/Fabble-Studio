@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { callHref, chapters, emailHref, site, whatsappHref } from "@/lib/site";
 import { LogoMark } from "./Logo";
-import { scrollToId } from "./scroll";
+import { scrollToId, scrollToY } from "./scroll";
 
 function InstagramGlyph({ className }: { className?: string }) {
   return (
@@ -124,7 +124,7 @@ export function Footer() {
           </Link>
           <button
             type="button"
-            onClick={() => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+            onClick={() => scrollToY(0)}
             className="transition-colors hover:text-paper"
             data-cursor="hover"
           >
