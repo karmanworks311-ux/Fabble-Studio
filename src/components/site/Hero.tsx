@@ -95,6 +95,9 @@ export function Hero() {
           )
           // the fade starts at half the radius, so it has to grow well past the corners to clear them
           .to(services, { "--r": () => `${ring() * 9}px`, scale: 1, ease: "power2.in", duration: 0.38 }, 0.62);
+      // once through, open the window past any size Services can be: it is masked in its own coordinates, so on
+      // tall layouts (phones) the lower cards would otherwise sit in the fade
+      if (services) gate.set(services, { "--r": "100000px" }, 1);
       gate.set(".hero-stage", { autoAlpha: 0 }, 1);
       return () => window.removeEventListener(LOADED_EVENT, start);
     },
